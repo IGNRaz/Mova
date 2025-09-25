@@ -1,0 +1,109 @@
+{
+	"id": "mova-api-environment-2024",
+	"name": "Mova API Environment",
+	"values": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "admin_username",
+			"value": "admin",
+			"enabled": true
+		},
+		{
+			"key": "admin_password",
+			"value": "admin123",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "user_username",
+			"value": "testuser",
+			"enabled": true
+		},
+		{
+			"key": "user_password",
+			"value": "user123",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "test_user_email",
+			"value": "john@example.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_user_password",
+			"value": "password123",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "database_type",
+			"value": "MariaDB/MySQL",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "database_host",
+			"value": "127.0.0.1",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "database_port",
+			"value": "3306",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "database_name",
+			"value": "mova_db",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_image_path",
+			"value": "d:\\Programming\\fluter\\Cinema\\Mova_\\Test_Pics_And_Vids\\97b8c6ff22bccdc74850e456ff481bd9.jpg",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_video_path",
+			"value": "d:\\Programming\\fluter\\Cinema\\Mova_\\Test_Pics_And_Vids\\video_2025-09-18_17-44-41.mp4",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_image_filename",
+			"value": "97b8c6ff22bccdc74850e456ff481bd9.jpg",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "test_video_filename",
+			"value": "video_2025-09-18_17-44-41.mp4",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2024-01-20T12:00:00.000Z",
+	"_postman_exported_using": "Postman/10.0.0"
+}

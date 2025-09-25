@@ -1,0 +1,340 @@
+{
+	"info": {
+		"_postman_id": "mova-user-collection-2025",
+		"name": "Mova API - User Collection",
+		"description": "Postman collection for regular user endpoints in the Mova Movie API. Includes authentication, movie browsing, favorites, and user profile management.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				}
+			}
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register New User",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"newuser\",\n    \"email\": \"newuser@example.com\",\n    \"full_name\": \"New User\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "User Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('user_token', response.access_token);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{"key": "username", "value": "{{user_username}}", "type": "text"},
+								{"key": "password", "value": "{{user_password}}", "type": "text"}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/token",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "token"]
+						}
+					}
+				},
+				{
+					"name": "Get My Profile",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "Update My Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{user_token}}"},
+							{"key": "Content-Type", "value": "application/json"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Updated User Name\",\n    \"bio\": \"I love watching movies!\",\n    \"country\": \"USA\",\n    \"phone_number\": \"+1234567890\",\n    \"favorite_genres\": \"Action,Comedy,Drama\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.environment.unset('user_token');",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Movies",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/movies/?skip=0&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "movies", ""],
+							"query": [
+								{"key": "skip", "value": "0"},
+								{"key": "limit", "value": "10"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Movies",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/movies/?search=inception",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "movies", ""],
+							"query": [
+								{"key": "search", "value": "inception"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Movie by ID",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/movies/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "movies", "1"]
+						}
+					}
+				},
+				{
+					"name": "Filter Movies by Genre",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/movies/?genre_id=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "movies", ""],
+							"query": [
+								{"key": "genre_id", "value": "1"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Favorites",
+			"item": [
+				{
+					"name": "Get My Favorites",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/favorites/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "favorites", ""]
+						}
+					}
+				},
+				{
+					"name": "Add Movie to Favorites",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/favorites/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "favorites", "1"]
+						}
+					}
+				},
+				{
+					"name": "Remove Movie from Favorites",
+					"request": {
+						"method": "DELETE",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/favorites/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "favorites", "1"]
+						}
+					}
+				},
+				{
+					"name": "Check if Movie is Favorite",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/favorites/1/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "favorites", "1", "status"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Browse Content",
+			"item": [
+				{
+					"name": "Get All Actors",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/actors/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "actors", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Actor by ID",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/actors/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "actors", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get All Studios",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/studios/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "studios", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Studio by ID",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/studios/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "studios", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get All Genres",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/genres/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "genres", ""]
+						}
+					}
+				},
+				{
+					"name": "Get Genre by ID",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{user_token}}"}],
+						"url": {
+							"raw": "{{base_url}}/api/v1/genres/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "genres", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "user_username",
+			"value": "testuser",
+			"type": "string"
+		},
+		{
+			"key": "user_password",
+			"value": "user123",
+			"type": "string"
+		}
+	]
+}
